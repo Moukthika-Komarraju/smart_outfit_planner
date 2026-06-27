@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Outfit Recommendation</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+
+<body>
+    <button id="themeToggle" class="theme-btn">🌙</button>
+<div class="container">
+<h2>Selected Gender</h2>
+
+<div class="result">
+    {{ gender.title() }}
+</div>
+<h1>✨ Your Outfit Recommendation ✨</h1>
+
+<div class="result">
+{{ outfit|safe }}
+</div>
+
+<h2>⭐ Recommended Brands</h2>
+
+<div class="result">
+{{ brand|safe }}
+</div>
+
+<h2>💰 Estimated Price</h2>
+
+<div class="result">
+{{ price|safe }}
+</div>
+
+<div class="result">
+
+<h2>💡 Fashion Tip</h2>
+
+<div class="result">
+    {{ tip }}
+</div>
+
+<br>
+
+<a href="/">
+
+<button>🔄 Plan Another Outfit</button>
+
+</a>
+
+</div>
+<script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>
